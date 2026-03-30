@@ -1,0 +1,47 @@
+{
+  "name": "@bitcove/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "lint": "vp check --fix",
+    "fmt": "vp fmt",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@bitcove/game-engine": "workspace:*",
+    "@bitcove/shared": "workspace:*",
+    "@headlessui/react": "catalog:",
+    "@heroicons/react": "catalog:",
+    "@i18n-micro/preact": "catalog:",
+    "@phosphor-icons/react": "catalog:",
+    "@preact/signals": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "agora-rtc-react": "catalog:",
+    "agora-rtc-sdk-ng": "catalog:",
+    "daisyui": "catalog:",
+    "motion": "catalog:",
+    "preact": "catalog:",
+    "react": "npm:@preact/compat",
+    "react-dom": "npm:@preact/compat",
+    "react-toastify": "catalog:",
+    "tailwindcss": "catalog:",
+    "uuid": "catalog:",
+    "wouter-preact": "catalog:"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "catalog:",
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vite-plus": "latest"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    }
+  }
+}
