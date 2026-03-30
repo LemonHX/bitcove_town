@@ -7,6 +7,7 @@ import { signal } from "@bitcove/game-engine";
 import IntroScreen from "./IntroScreen";
 import VideoBar from "@/components/VideoChat/VideoBar";
 import { AgoraVideoChatProvider } from "@/hooks/useVideoChat";
+import VirtualDpad from "./VirtualDpad";
 
 type PlayClientProps = {
   mapData: RealmData;
@@ -31,6 +32,20 @@ const PlayClient: React.FC<PlayClientProps> = ({
 
   const [showIntroScreen, setShowIntroScreen] = useState(true);
   const [skin, setSkin] = useState(initialSkin);
+
+  // Force landscape on mobile when game is active
+  useEffect(() => {
+    if (showIntroScreen) return;
+    const lock = (screen.orientation as any)?.lock;
+    if (lock) {
+      (screen.orientation as any).lock("landscape").catch(() => {
+        // Not supported or not fullscreen — ignore
+      });
+    }
+    return () => {
+      (screen.orientation as any)?.unlock?.();
+    };
+  }, [showIntroScreen]);
 
   useEffect(() => {
     const onShowKickedModal = (message: string) => {
@@ -73,6 +88,7 @@ const PlayClient: React.FC<PlayClientProps> = ({
             initialSkin={skin}
           />
           <PlayNavbar username={username} skin={skin} />
+          <VirtualDpad />
         </div>
       )}
       {showIntroScreen && (
