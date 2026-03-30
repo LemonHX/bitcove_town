@@ -1,0 +1,23 @@
+{
+  "name": "@bitcove/game-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@bitcove/shared": "workspace:*",
+    "@preact/signals": "catalog:",
+    "agora-rtm": "catalog:",
+    "gsap": "catalog:",
+    "pixi.js": "^8.1.0",
+    "preact": "catalog:",
+    "uuid": "catalog:"
+  },
+  "devDependencies": {
+    "@types/uuid": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

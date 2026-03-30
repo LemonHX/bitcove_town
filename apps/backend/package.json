@@ -1,0 +1,28 @@
+{
+  "name": "@bitcove/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@bitcove/shared": "workspace:*",
+    "@hono/zod-validator": "catalog:",
+    "@tidbcloud/serverless": "^0.3.0",
+    "agora-token": "catalog:",
+    "drizzle-orm": "^0.44.0",
+    "hono": "^4.7.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "@types/node": "catalog:",
+    "drizzle-kit": "^0.30.0",
+    "mysql2": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "^4.0.0"
+  }
+}
