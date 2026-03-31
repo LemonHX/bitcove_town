@@ -29,8 +29,9 @@ export function SignIn() {
     }
 
     if (data) {
-      authUser.value = { ...data, skin: data.skin ?? "default" };
-      navigate("/app");
+      authUser.value = { ...data, skin: data.skin ?? "009" };
+      const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+      navigate(returnTo ?? "/app");
     }
   };
 

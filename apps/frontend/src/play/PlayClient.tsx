@@ -33,16 +33,25 @@ const PlayClient: React.FC<PlayClientProps> = ({
   const [showIntroScreen, setShowIntroScreen] = useState(true);
   const [skin, setSkin] = useState(initialSkin);
 
-  // Force landscape on mobile when game is active
+  // Fullscreen + landscape on mobile when game is active
   useEffect(() => {
     if (showIntroScreen) return;
-    const lock = (screen.orientation as any)?.lock;
-    if (lock) {
-      (screen.orientation as any).lock("landscape").catch(() => {
-        // Not supported or not fullscreen — ignore
-      });
+    const el = document.documentElement;
+    const requestFs =
+      el.requestFullscreen?.bind(el) ??
+      (el as any).webkitRequestFullscreen?.bind(el) ??
+      (el as any).msRequestFullscreen?.bind(el);
+    if (requestFs) {
+      requestFs()
+        .then(() => {
+          (screen.orientation as any)?.lock?.("landscape").catch(() => {});
+        })
+        .catch(() => {});
     }
     return () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
       (screen.orientation as any)?.unlock?.();
     };
   }, [showIntroScreen]);

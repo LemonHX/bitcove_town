@@ -5,3 +5,15 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "development"
+DATABASE_URL = "mysql://nYSFfynP9tnVK4D.root:0NQeFi2jceWyFo36@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test"
+DB_HOST = "gateway01.ap-southeast-1.prod.aws.tidbcloud.com"
+DB_PORT = 4000
+DB_USERNAME = 'nYSFfynP9tnVK4D.root'
+DB_PASSWORD = '0NQeFi2jceWyFo36'
+DB_DATABASE = 'test'
+
+JWT_SECRET = "super_duper_fucking_secret_secret_jwt_secret"
+AGORA_APP_ID = "5a9acac1a95e44549fd2308a6d466fe3"
+# my second app certificate
+AGORA_APP_CERTIFICATE = "94333cc0f56b48abb3849c2ec35f8a90"
+FRONTEND_URL = "https://bitcove.lemonhx.moe"

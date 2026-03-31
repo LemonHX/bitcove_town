@@ -1,7 +1,6 @@
 import AnimatedCharacter from "@/play/SkinMenu/AnimatedCharacter";
 import { Link } from "wouter-preact";
 import BasicButton from "@/components/BasicButton";
-import { Code } from "@phosphor-icons/react";
 
 export function HomePage() {
   return (
@@ -18,43 +17,11 @@ export function HomePage() {
           <Link href="/app">
             <BasicButton>Get Started</BasicButton>
           </Link>
-          <span className="mt-4 text-sm">
-            or watch a demo{" "}
-            <a
-              href="https://www.youtube.com/watch?v=AnhsC7Fmt20"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              here
-            </a>
-          </span>
         </div>
         <div className="flex flex-row items-center justify-center mt-6 gap-8">
-          <p className="text-sm">
-            created by{" "}
-            <a
-              href="https://www.trevdev.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold underline"
-            >
-              trevdev
-            </a>
-          </p>
-          <div className="inline-flex flex-row items-center justify-center gap-2">
-            <a
-              href="https://github.com/trevorwrightdev/gather-clone"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm underline font-bold"
-            >
-              see the code
-            </a>
-            <Code className="w-4 h-4" />
-          </div>
+          <p className="text-sm">created by lemonhx</p>
         </div>
-        <AnimatedCharacter src="/sprites/characters/Character_009.png" />
+        <AnimatedCharacter src="/sprites/characters/Character_011.png" />
       </div>
     </div>
   );

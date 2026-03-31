@@ -18,7 +18,9 @@ export function PlayPage() {
   useEffect(() => {
     if (authLoading.value) return;
     if (!authUser.value) {
-      navigate("/signin");
+      navigate(
+        "/signin?returnTo=" + encodeURIComponent(window.location.pathname + window.location.search),
+      );
       return;
     }
     async function load() {

@@ -144,7 +144,7 @@ export class VideoChat {
       if (this.cameraTrack && this.cameraTrack.enabled) {
         await this.client.publish([this.cameraTrack]);
       }
-    }, 1000);
+    }, 200);
   }
 
   public async leaveChannel() {
