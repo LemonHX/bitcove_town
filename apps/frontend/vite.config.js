@@ -34,15 +34,11 @@ export default defineConfig({
             {
               name: "pixi-vendor",
               test: /node_modules[\\/](pixi.js|@pixi)/,
-              minSize: 100000, // 100KB
-              maxSize: 250000, // 250KB
               priority: 15,
             },
             {
               name: "agora-vendor",
               test: /node_modules[\\/]agora*/,
-              minSize: 100000, // 100KB
-              maxSize: 250000, // 250KB
               priority: 15,
             },
             {
