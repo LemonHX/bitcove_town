@@ -42,18 +42,18 @@ const AccountDropdown: React.FC = () => {
               leaveFrom="opacity-100 translate-y-0 scale-100"
               leaveTo="opacity-0 translate-y-4 translate-y-0 scale-95"
             >
-              <Dialog.Panel className="absolute top-[78px] right-[8px] transform overflow-hidden text-left shadow-xl transition-all flex flex-col gap-1">
+              <Dialog.Panel className="absolute top-[62px] right-[8px] border-2 border-black bg-white flex flex-col overflow-hidden shadow-none transition-all">
                 <button
-                  className="bg-secondary hover:bg-light-secondary animate-colors rounded-md w-40 text-center p-1 outline-none"
+                  className="w-44 text-left px-4 py-3 font-mono text-xs font-bold tracking-widest hover:bg-orange-50 border-b border-black transition-colors outline-none"
                   onClick={() => setModal("Skin")}
                 >
-                  Change Character
+                  CHANGE CHARACTER
                 </button>
                 <button
-                  className="bg-secondary hover:bg-light-secondary animate-colors rounded-md w-40 text-center p-1 outline-none"
+                  className="w-44 text-left px-4 py-3 font-mono text-xs font-bold tracking-widest hover:bg-red-500 hover:text-white transition-colors outline-none"
                   onClick={handleSignOut}
                 >
-                  Sign Out
+                  SIGN OUT
                 </button>
               </Dialog.Panel>
             </Transition.Child>

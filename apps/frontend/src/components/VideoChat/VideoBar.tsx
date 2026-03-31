@@ -90,9 +90,9 @@ function RemoteUser({ user }: { user: RemoteUser }) {
   }, [user]);
 
   return (
-    <div className="w-[233px] h-[130px] bg-[#0f0f1d] bg-opacity-90 rounded-lg overflow-hidden relative">
+    <div className="w-[233px] h-[130px] bg-black/90 border-2 border-white/20 overflow-hidden relative">
       <div className="absolute w-full h-full grid place-items-center">
-        <div className="w-[48px] h-[48px] bg-[#222222] rounded-full border-2 border-[#424A61] grid place-items-center overflow-hidden">
+        <div className="w-10 h-10 border-2 border-white/30 grid place-items-center overflow-hidden bg-white/5">
           {skin && (
             <AnimatedCharacter
               src={`/sprites/characters/Character_${skin}.png`}
@@ -103,8 +103,8 @@ function RemoteUser({ user }: { user: RemoteUser }) {
         </div>
       </div>
       <div ref={containerRef} id={`remote-user-${user.uid}`} className="w-full h-full"></div>
-      <p className="absolute bottom-1 left-2 bg-black bg-opacity-70 rounded-full z-10 text-xs p-1 px-2 select-none flex flex-row items-center gap-1">
-        {!user.micEnabled && <MicrophoneSlash className="w-3 h-3 text-[#FF2F49]" />}
+      <p className="absolute bottom-1 left-2 bg-black/80 border border-white/20 z-10 font-mono text-[10px] p-0.5 px-1.5 select-none flex flex-row items-center gap-1 text-white">
+        {!user.micEnabled && <MicrophoneSlash className="w-3 h-3 text-red-400" />}
         {user.uid.slice(36)}
       </p>
     </div>

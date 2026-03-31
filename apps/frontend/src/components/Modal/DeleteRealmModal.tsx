@@ -40,27 +40,32 @@ const DeleteRealmModal: React.FC = () => {
 
   return (
     <Modal open={modal === "Delete Realm"} closeOnOutsideClick>
-      <div className="p-2 flex flex-col items-center gap-2">
-        <h1 className="text-center">
-          Are you sure you want to delete{" "}
-          <span className="text-red-500 select-none">{realmToDelete.name}</span>? It will be gone
-          forever!
-        </h1>
-        <h2 className="text-center">
-          Type <span className="text-red-500 select-none">{realmToDelete.name}</span> to confirm.
-        </h2>
-        <BasicInput
-          className="h-8 p-2 bg-light-secondary border-none text-white"
-          onChange={onChange}
-          value={input}
-        />
-        <button
-          className={`${loading ? "pointer-events-none" : ""} ${getDisabled() ? "opacity-70 pointer-events-none" : ""} px-2 py-1 rounded-md outline-none p-2 bg-red-500 hover:bg-red-600 animate-colors text-white cursor-pointer`}
-          disabled={getDisabled()}
-          onClick={onClickDelete}
-        >
-          Delete
-        </button>
+      <div className="bg-white border-4 border-black">
+        <div className="bg-black px-4 py-3 flex items-center gap-2">
+          <div className="w-3 h-3 bg-red-600 border border-red-400"></div>
+          <span className="text-white font-mono text-xs font-bold tracking-widest">
+            DELETE_SPACE
+          </span>
+        </div>
+        <div className="p-6 flex flex-col gap-4">
+          <p className="font-mono text-sm">
+            DELETE <span className="font-bold text-red-600">{realmToDelete.name}</span>? THIS CANNOT
+            BE UNDONE.
+          </p>
+          <p className="font-mono text-xs text-gray-600">
+            TYPE <span className="font-bold text-black">{realmToDelete.name}</span> TO CONFIRM.
+          </p>
+          <BasicInput className="w-full" onChange={onChange} value={input} />
+          <button
+            className={`border-2 border-red-600 bg-red-600 text-white font-bold font-mono text-xs tracking-widest px-4 py-3 hover:bg-red-700 transition-colors outline-none w-full ${
+              loading || getDisabled() ? "opacity-40 pointer-events-none" : ""
+            }`}
+            disabled={getDisabled()}
+            onClick={onClickDelete}
+          >
+            {loading ? "DELETING..." : "[ CONFIRM DELETE ]"}
+          </button>
+        </div>
       </div>
     </Modal>
   );

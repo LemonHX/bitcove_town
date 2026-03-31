@@ -10,7 +10,7 @@ type BasicButtonProps = {
 const BasicButton: React.FC<BasicButtonProps> = ({ children, className, onClick, disabled }) => {
   return (
     <button
-      className={`bg-quaternary hover:bg-quaternaryhover animate-colors font-semibold text-button text-sm py-4 px-6 rounded-lg ${disabled ? "pointer-events-none opacity-70" : ""} ${className ?? ""}`}
+      className={`bg-orange-600 hover:bg-orange-700 border-2 border-black text-white font-bold font-mono text-sm py-3 px-5 transition-colors ${disabled ? "pointer-events-none opacity-50" : ""} ${className ?? ""}`}
       onClick={onClick}
     >
       {children}

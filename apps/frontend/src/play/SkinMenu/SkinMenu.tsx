@@ -61,29 +61,42 @@ const SkinMenu: React.FC = () => {
 
   return (
     <Modal open={modal === "Skin"} closeOnOutsideClick>
-      <div className="w-96 h-96 flex flex-col items-center justify-between pt-8">
-        <p>
-          {skinIndex + 1} / {skins.length}
+      {/* Header */}
+      <div className="bg-black px-6 py-3 flex items-center gap-3">
+        <div className="w-3 h-3 bg-orange-600 border border-orange-400"></div>
+        <h2 className="text-white font-bold font-mono text-sm tracking-widest">CHANGE_CHARACTER</h2>
+      </div>
+
+      <div className="flex flex-col items-center px-10 py-6 gap-6">
+        {/* Counter */}
+        <p className="font-mono text-xs tracking-widest text-gray-500">
+          [{skinIndex + 1} / {skins.length}]
         </p>
-        <AnimatedCharacter
-          src={`/sprites/characters/Character_${skins[skinIndex]}.png`}
-          className="w-48"
-        />
-        <div className="flex flex-row items-center justify-center gap-4 mb-12">
+
+        {/* Character preview */}
+        <div className="border-4 border-black bg-gray-100 p-6 w-40 h-40 flex items-center justify-center">
+          <AnimatedCharacter
+            src={`/sprites/characters/Character_${skins[skinIndex]}.png`}
+            className="w-24"
+          />
+        </div>
+
+        {/* Controls */}
+        <div className="flex flex-row items-center justify-center gap-3 w-full">
           <button
-            className="hover:bg-light-secondary animate-colors aspect-square grid place-items-center rounded-lg p-1 outline-none"
+            className="border-2 border-black bg-white hover:bg-black hover:text-white p-3 transition-colors outline-none"
             onClick={decrement}
           >
-            <ArrowFatLeft className="h-12 w-12" />
+            <ArrowFatLeft className="h-6 w-6" />
           </button>
-          <BasicLoadingButton onClick={handleSwitchSkinsClick} loading={loading}>
-            Switch
+          <BasicLoadingButton onClick={handleSwitchSkinsClick} loading={loading} className="flex-1">
+            [ CONFIRM ]
           </BasicLoadingButton>
           <button
-            className="hover:bg-light-secondary animate-colors aspect-square grid place-items-center rounded-lg p-1 outline-none"
+            className="border-2 border-black bg-white hover:bg-black hover:text-white p-3 transition-colors outline-none"
             onClick={increment}
           >
-            <ArrowFatRight className="h-12 w-12" />
+            <ArrowFatRight className="h-6 w-6" />
           </button>
         </div>
       </div>

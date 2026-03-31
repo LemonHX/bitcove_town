@@ -16,7 +16,7 @@ const BasicLoadingButton: React.FC<BasicLoadingButtonProps> = ({
 }) => {
   return (
     <button
-      className={`bg-quaternary hover:bg-quaternaryhover animate-colors py-1 px-2 rounded-lg text-button relative ${className ?? ""} ${loading ? "pointer-events-none" : ""}`}
+      className={`bg-orange-600 hover:bg-orange-700 border-2 border-black text-white font-bold font-mono text-sm py-3 px-5 transition-colors relative ${className ?? ""} ${loading ? "pointer-events-none opacity-70" : ""}`}
       onClick={onClick}
     >
       <div className={`${loading ? "opacity-0" : ""}`}>{children}</div>

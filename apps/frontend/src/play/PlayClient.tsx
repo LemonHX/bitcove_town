@@ -5,9 +5,9 @@ import PlayNavbar from "./PlayNavbar";
 import { useModal } from "@/hooks/useModal";
 import { signal } from "@bitcove/game-engine";
 import IntroScreen from "./IntroScreen";
-import VideoBar from "@/components/VideoChat/VideoBar";
 import { AgoraVideoChatProvider } from "@/hooks/useVideoChat";
 import VirtualDpad from "./VirtualDpad";
+import RightSidePanel from "./RightSidePanel";
 
 type PlayClientProps = {
   mapData: RealmData;
@@ -85,11 +85,10 @@ const PlayClient: React.FC<PlayClientProps> = ({
   return (
     <AgoraVideoChatProvider uid={uid}>
       {!showIntroScreen && (
-        <div className="relative w-full h-screen flex flex-col-reverse sm:flex-col">
-          <VideoBar />
+        <div className="relative w-full h-screen flex flex-col">
           <PixiApp
             mapData={mapData}
-            className="w-full grow sm:h-full sm:flex-grow-0"
+            className="w-full h-full absolute inset-0"
             username={username}
             realmId={realmId}
             uid={uid}
@@ -98,6 +97,7 @@ const PlayClient: React.FC<PlayClientProps> = ({
           />
           <PlayNavbar username={username} skin={skin} />
           <VirtualDpad />
+          <RightSidePanel username={username} skin={skin} />
         </div>
       )}
       {showIntroScreen && (

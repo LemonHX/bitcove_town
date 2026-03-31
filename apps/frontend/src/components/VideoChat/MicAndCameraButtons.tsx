@@ -2,32 +2,38 @@ import React from "react";
 import { VideoCameraSlash, MicrophoneSlash, VideoCamera, Microphone } from "@phosphor-icons/react";
 import { useVideoChat } from "@/hooks/useVideoChat";
 
-const MicAndCameraButtons: React.FC = () => {
+type MicAndCameraButtonsProps = {
+  compact?: boolean;
+};
+
+const MicAndCameraButtons: React.FC<MicAndCameraButtonsProps> = ({ compact }) => {
   const { isCameraMuted, isMicMuted, toggleCamera, toggleMicrophone } = useVideoChat();
-  const micClass = `w-6 h-6 ${!isMicMuted ? "text-[#08D6A0]" : "text-[#FF2F49]"}`;
-  const cameraClass = `w-6 h-6 ${!isCameraMuted ? "text-[#08D6A0]" : "text-[#FF2F49]"}`;
+  const size = compact ? "w-3.5 h-3.5" : "w-5 h-5";
+  const padding = compact ? "p-1" : "p-2";
 
   return (
-    <section className="flex flex-row gap-2">
+    <section className="flex flex-row gap-1.5">
       <button
-        className={`${!isMicMuted ? "bg-[#2A4B54] hover:bg-[#3b6975]" : "bg-[#682E44] hover:bg-[#7a3650]"} p-2 rounded-full animate-colors outline-none`}
+        className={`border-2 ${padding} transition-colors outline-none ${
+          !isMicMuted
+            ? "border-white/30 bg-white/10 hover:border-white hover:bg-white/20 text-white"
+            : "border-red-500 bg-red-500/20 text-red-400 hover:bg-red-500/30"
+        }`}
         onClick={toggleMicrophone}
+        title={isMicMuted ? "Unmute mic" : "Mute mic"}
       >
-        {isMicMuted ? (
-          <MicrophoneSlash className={micClass} />
-        ) : (
-          <Microphone className={micClass} />
-        )}
+        {isMicMuted ? <MicrophoneSlash className={size} /> : <Microphone className={size} />}
       </button>
       <button
-        className={`${!isCameraMuted ? "bg-[#2A4B54] hover:bg-[#3b6975]" : "bg-[#682E44] hover:bg-[#7a3650]"} p-2 rounded-full animate-colors outline-none`}
+        className={`border-2 ${padding} transition-colors outline-none ${
+          !isCameraMuted
+            ? "border-white/30 bg-white/10 hover:border-white hover:bg-white/20 text-white"
+            : "border-red-500 bg-red-500/20 text-red-400 hover:bg-red-500/30"
+        }`}
         onClick={toggleCamera}
+        title={isCameraMuted ? "Turn on camera" : "Turn off camera"}
       >
-        {isCameraMuted ? (
-          <VideoCameraSlash className={cameraClass} />
-        ) : (
-          <VideoCamera className={cameraClass} />
-        )}
+        {isCameraMuted ? <VideoCameraSlash className={size} /> : <VideoCamera className={size} />}
       </button>
     </section>
   );

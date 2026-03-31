@@ -8,7 +8,7 @@ type AnimatedCharacterProps = {
 
 const AnimatedCharacter: React.FC<AnimatedCharacterProps> = ({ src, className, noAnimation }) => {
   return (
-    <div className={`relative aspect-square w-20 overflow-hidden ${className ?? ""}`}>
+    <div className={`relative aspect-square overflow-hidden ${className ?? ""}`}>
       <div className={noAnimation ? "static-character-container" : "character-container"}>
         <img
           src={src}

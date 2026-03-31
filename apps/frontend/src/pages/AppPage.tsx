@@ -28,14 +28,20 @@ export function AppPage() {
 
   if (loading || authLoading.value)
     return (
-      <div className="w-full h-screen grid place-items-center">
-        <p>Loading...</p>
+      <div className="w-full h-screen grid place-items-center bg-white">
+        <p className="font-mono text-sm tracking-widest">LOADING...</p>
       </div>
     );
   return (
-    <div>
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <h1 className="text-3xl pl-4 sm:pl-8 pt-8">Your Spaces</h1>
+      <div className="px-6 sm:px-10 pt-10">
+        <div className="flex items-end gap-4 mb-2">
+          <h1 className="text-4xl font-bold tracking-tight font-mono">YOUR SPACES</h1>
+          <div className="w-4 h-4 bg-orange-600 border-2 border-black mb-1"></div>
+        </div>
+        <div className="w-32 h-1 bg-black mb-8"></div>
+      </div>
       <RealmsMenu realms={realms} />
     </div>
   );

@@ -3,6 +3,7 @@ import { I18nProvider } from "@i18n-micro/preact";
 import { i18n } from "./i18n";
 import { App } from "./app";
 import { initAuth } from "./store/auth";
+import "./store/theme"; // init theme signal & apply class to <html> eagerly
 
 import "./index.css";
 

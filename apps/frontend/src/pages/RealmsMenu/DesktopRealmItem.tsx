@@ -69,73 +69,81 @@ const DesktopRealmItem: React.FC<DesktopRealmItemProps> = ({
   return (
     <div className="relative select-none">
       <Link href={getLink()}>
-        <div className="w-full aspect-video relative rounded-3xl border-4 border-transparent hover:border-light-secondary overflow-hidden">
-          {/* Background pulse animation */}
-          <div className="animate-pulse bg-secondary absolute inset-0" />
+        <div className="w-full aspect-video relative border-4 border-black hover:border-orange-600 overflow-hidden transition-colors group">
+          {/* Background */}
+          <div className="bg-gray-100 absolute inset-0" />
 
           {/* Thumbnail image */}
           <img
             src="/thumbnail.png"
-            className="absolute z-10"
+            className="absolute z-10 w-full h-full object-cover"
             style={{ imageRendering: "pixelated" }}
           />
 
-          {/* Hover effect and sign-in icon */}
-          <div className="absolute inset-0 grid place-items-center z-20 opacity-0 hover:opacity-100 transition-opacity duration-300">
-            <div className="rounded-full bg-black bg-opacity-70 grid place-items-center absolute p-2">
-              <SignIn className="w-8 h-8" />
+          {/* Hover overlay */}
+          <div className="absolute inset-0 grid place-items-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black bg-opacity-50">
+            <div className="bg-orange-600 border-2 border-white px-4 py-2 flex items-center gap-2">
+              <SignIn className="w-5 h-5 text-white" />
+              <span className="text-white font-mono font-bold text-sm tracking-widest">JOIN</span>
             </div>
           </div>
 
           {/* Player count indicator */}
           {playerCount != null && (
-            <div className="pointer-events-none absolute top-2 left-2 rounded-full px-2 py-1 flex items-center gap-2 bg-black bg-opacity-80 max-w-max z-30">
-              <div className="bg-green-500 w-3 h-3 rounded-full" />
-              <p className="text-sm">{playerCount}</p>
+            <div className="pointer-events-none absolute top-2 left-2 px-2 py-1 flex items-center gap-2 bg-black border-2 border-green-500 max-w-max z-30">
+              <div className="bg-green-500 w-2 h-2" />
+              <p className="text-white text-xs font-mono">{playerCount}</p>
             </div>
           )}
         </div>
       </Link>
-      <div className="mt-2 flex flex-row justify-between">
-        <p className="text-sm font-semibold">{name}</p>
+
+      <div className="border-l-4 border-r-4 border-b-4 border-black px-3 py-2 flex flex-row justify-between items-center bg-white">
+        <p className="text-sm font-bold font-mono tracking-wide">{name.toUpperCase()}</p>
         {!shared && (
-          <div className="flex flex-row">
-            <LinkIcon
-              className="h-7 w-7 cursor-pointer hover:bg-[#545C8E] rounded-md p-1 animate-colors"
+          <div className="flex flex-row gap-1">
+            <button
+              className="h-7 w-7 cursor-pointer border-2 border-black hover:bg-orange-600 hover:border-orange-600 hover:text-white grid place-items-center transition-colors"
               onClick={copyShareLink}
-            />
+              title="Copy share link"
+            >
+              <LinkIcon className="h-4 w-4" />
+            </button>
             <div ref={dotsRef}>
-              <DotsThreeVertical
-                weight="bold"
-                className="h-7 w-7 cursor-pointer hover:bg-[#545C8E] rounded-md p-1 animate-colors"
+              <button
+                className="h-7 w-7 cursor-pointer border-2 border-black hover:bg-black hover:text-white grid place-items-center transition-colors"
                 onClick={handleDotsClick}
-              />
+                title="More options"
+              >
+                <DotsThreeVertical weight="bold" className="h-4 w-4" />
+              </button>
             </div>
           </div>
         )}
       </div>
+
       {showMenu && (
         <div
-          className="absolute w-36 h-24 rounded-lg bg-white right-0 flex flex-col z-10 text-black"
+          className="absolute w-40 border-2 border-black bg-white right-0 flex flex-col z-10 shadow-none"
           ref={menuRef}
         >
           <button
-            className="grow w-full hover:bg-[#B2C5FF] rounded-t-lg text-left pl-4"
+            className="w-full font-mono text-xs font-bold text-left px-4 py-3 hover:bg-orange-50 border-b border-black transition-colors"
             onClick={() => navigate(`/editor/${id}`)}
           >
-            Edit Map
+            EDIT MAP
           </button>
           <button
-            className="grow w-full hover:bg-[#B2C5FF] text-left pl-4"
+            className="w-full font-mono text-xs font-bold text-left px-4 py-3 hover:bg-orange-50 border-b border-black transition-colors"
             onClick={() => navigate(`/manage/${id}`)}
           >
-            Manage
+            MANAGE
           </button>
           <button
-            className="grow w-full hover:bg-red-500 hover:text-white rounded-b-lg text-left pl-4"
+            className="w-full font-mono text-xs font-bold text-left px-4 py-3 hover:bg-red-500 hover:text-white transition-colors"
             onClick={handleDelete}
           >
-            Delete
+            DELETE
           </button>
         </div>
       )}

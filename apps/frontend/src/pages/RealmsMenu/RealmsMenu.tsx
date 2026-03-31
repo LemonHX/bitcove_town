@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import BasicButton from "@/components/BasicButton";
 import DesktopRealmItem from "./DesktopRealmItem";
 import { useLocation } from "wouter-preact";
 
@@ -29,57 +28,60 @@ const RealmsMenu: React.FC<RealmsMenuProps> = ({ realms }) => {
   return (
     <>
       {/* Mobile View */}
-      <div className="flex flex-col items-center p-4 gap-2 sm:hidden">
+      <div className="flex flex-col p-4 gap-2 sm:hidden pb-24">
         {realms.length === 0 && (
-          <p className="text-center">
-            You have no spaces you can join. Create one on desktop to get started!
-          </p>
+          <div className="border-2 border-black p-6">
+            <p className="font-mono text-sm text-center">
+              NO SPACES FOUND. Create one on desktop to get started!
+            </p>
+          </div>
         )}
         {realms.map((realm) => {
           function selectRealm() {
             setSelectedRealm(realm);
           }
-
           return (
-            <BasicButton
+            <button
               key={realm.id}
-              className={`w-full h-12 border-4 border-transparent flex flex-row items-center justify-between ${selectedRealm?.id === realm.id ? "border-white" : ""}`}
+              className={`w-full h-14 border-2 font-mono font-bold text-left px-4 transition-colors ${
+                selectedRealm?.id === realm.id
+                  ? "border-orange-600 bg-orange-50 text-orange-700"
+                  : "border-black bg-white hover:bg-gray-50"
+              }`}
               onClick={selectRealm}
             >
-              <p className="text-button text-xl text-left">{realm.name}</p>
-            </BasicButton>
+              {realm.name.toUpperCase()}
+            </button>
           );
         })}
-        <div className="fixed bottom-0 w-full bg-primary grid place-items-center p-2">
-          <BasicButton
-            className="w-[90%] text-xl px-0 py-0"
+        <div className="fixed bottom-0 left-0 w-full bg-black border-t-4 border-black p-3">
+          <button
+            className="w-full bg-orange-600 border-2 border-white text-white font-bold font-mono py-3 tracking-widest disabled:opacity-40 disabled:cursor-not-allowed hover:bg-orange-700 transition-colors"
             disabled={selectedRealm === null}
             onClick={() => navigate(getLink())}
           >
-            Join Space
-          </BasicButton>
+            [ JOIN SPACE ]
+          </button>
         </div>
       </div>
 
       {/* Desktop View */}
-      <div className="flex-col items-center w-full p-8 hidden sm:flex">
+      <div className="w-full px-6 sm:px-10 pb-10 hidden sm:block">
         {realms.length === 0 && (
-          <p className="text-center">
-            You have no spaces you can join. Create a space to get started!
-          </p>
+          <div className="border-2 border-black p-8">
+            <p className="font-mono text-sm">NO SPACES YET. Create a space to get started!</p>
+          </div>
         )}
-        <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 gap-8 w-full">
-          {realms.map((realm) => {
-            return (
-              <DesktopRealmItem
-                key={realm.id}
-                name={realm.name}
-                id={realm.id}
-                shareId={realm.shareId}
-                shared={realm.shared}
-              />
-            );
-          })}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 w-full">
+          {realms.map((realm) => (
+            <DesktopRealmItem
+              key={realm.id}
+              name={realm.name}
+              id={realm.id}
+              shareId={realm.shareId}
+              shared={realm.shared}
+            />
+          ))}
         </div>
       </div>
     </>

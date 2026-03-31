@@ -141,6 +141,7 @@ export class Player {
         fontSize: 128,
         fill: 0xffffff,
         align: "center",
+        fontWeight: "bold",
       },
     });
     text.anchor.x = 0.5;

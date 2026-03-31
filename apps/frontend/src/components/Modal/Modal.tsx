@@ -43,7 +43,7 @@ const Modal: React.FC<ModalProps> = ({ children, className, open, closeOnOutside
               leaveTo="opacity-0 translate-y-4 translate-y-0 scale-95"
             >
               <Dialog.Panel
-                className={`relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all my-8 max-w-sm bg-secondary ${className ?? ""}`}
+                className={`relative transform overflow-hidden border-4 border-black text-left transition-all my-8 bg-white ${className ?? ""}`}
               >
                 {children}
               </Dialog.Panel>

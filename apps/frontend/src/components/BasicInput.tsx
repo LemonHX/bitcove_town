@@ -23,11 +23,13 @@ const BasicInput: React.FC<BasicInputProps> = ({
 
   return (
     <div>
-      <label className="block text-lg font-medium leading-6 text-white">{label}</label>
-      <div className="mt-1">
+      {label && (
+        <label className="block text-xs font-bold font-mono tracking-widest mb-1">{label}</label>
+      )}
+      <div>
         <input
           type={type}
-          className={`rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm placeholder:text-gray-400 outline-none text-md leading-6 ${className ?? ""}`}
+          className={`border-2 border-black px-3 py-2 font-mono text-sm bg-white text-black focus:outline-none focus:border-orange-600 w-full ${className ?? ""}`}
           autoComplete="off"
           placeholder=""
           value={value}

@@ -54,31 +54,39 @@ const CreateRealmModal: React.FC = () => {
 
   return (
     <Modal open={modal === "Create Realm"} closeOnOutsideClick>
-      <div className="flex flex-col items-center p-4 w-[400px] gap-4">
-        <h1 className="text-2xl">Create a Space</h1>
-        <BasicInput
-          label="Space Name"
-          className="w-[280px]"
-          value={realmName}
-          onChange={onChange}
-          maxLength={32}
-        />
-        <div className="flex items-center gap-2 w-[280px]">
-          <input
-            type="checkbox"
-            id="useDefaultMap"
-            checked={useDefaultMap}
-            onChange={(e) => setUseDefaultMap(e.currentTarget.checked)}
-          />
-          <label htmlFor="useDefaultMap">Use starter map</label>
+      <div className="bg-white border-4 border-black">
+        <div className="bg-black px-4 py-3 flex items-center gap-2">
+          <div className="w-3 h-3 bg-orange-600 border border-orange-400"></div>
+          <span className="text-white font-mono text-xs font-bold tracking-widest">NEW_SPACE</span>
         </div>
-        <BasicButton
-          disabled={realmName.length <= 0 || loading}
-          onClick={createRealm}
-          className="text-lg"
-        >
-          Create
-        </BasicButton>
+        <div className="p-6 flex flex-col gap-4">
+          <BasicInput
+            label="SPACE NAME"
+            className="w-full"
+            value={realmName}
+            onChange={onChange}
+            maxLength={32}
+          />
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              id="useDefaultMap"
+              checked={useDefaultMap}
+              onChange={(e) => setUseDefaultMap(e.currentTarget.checked)}
+              className="w-4 h-4 border-2 border-black accent-orange-600"
+            />
+            <label htmlFor="useDefaultMap" className="font-mono text-sm font-bold cursor-pointer">
+              USE STARTER MAP
+            </label>
+          </div>
+          <BasicButton
+            disabled={realmName.length <= 0 || loading}
+            onClick={createRealm}
+            className="w-full text-sm"
+          >
+            {loading ? "CREATING..." : "[ CREATE SPACE ]"}
+          </BasicButton>
+        </div>
       </div>
     </Modal>
   );
